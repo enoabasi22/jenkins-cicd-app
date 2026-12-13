@@ -87,7 +87,3 @@ public class App {
         }
     }
 }
-
-    private void send (HttpExchange ex, int status, String body) throws IOException {
-        byte []
-    }
