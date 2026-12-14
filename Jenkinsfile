@@ -33,5 +33,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Code Analysis') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh 'mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=naira-converter -Dsonar.projectName=naira-converter'
+                }
+            }
+        }
     }
 }
